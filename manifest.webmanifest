@@ -1,0 +1,10 @@
+{
+  "name": "SAYAF FITNESS",
+  "short_name": "SAYAF",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f0c",
+  "theme_color": "#101510",
+  "lang": "ar",
+  "dir": "rtl"
+}

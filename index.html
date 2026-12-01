@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101510">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SAYAF FITNESS">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SAYAF FITNESS</title>
+<style>
+:root{--bg:#0b0f0c;--panel:#141b16;--panel2:#1b251e;--green:#79e28d;--green2:#39b85b;--muted:#9ba99e;--white:#f2f7f3;--line:#29352c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#18251b 0,#0b0f0c 42%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:26px 20px 18px;max-width:760px;margin:auto} .brand{color:var(--green);font-size:12px;letter-spacing:2px;font-weight:800}.hero{font-size:27px;font-weight:900;margin:8px 0 4px}.sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:0 16px 100px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 16px;position:sticky;top:0;background:#0b0f0cf2;z-index:4}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:13px;white-space:nowrap;font-weight:700}.tab.active{background:var(--green);color:#071009;border-color:var(--green)}
+.panel{background:linear-gradient(145deg,var(--panel),#101712);border:1px solid var(--line);border-radius:20px;padding:17px;margin:0 0 14px;box-shadow:0 10px 30px #0003}.section-title{font-size:18px;font-weight:900;margin:4px 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel2);padding:13px;border-radius:15px}.stat b{display:block;color:var(--green);font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:8px;background:#263229;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));width:0%}
+.dayrow{display:flex;gap:7px;overflow:auto;margin:0 0 12px}.day{min-width:58px;text-align:center;padding:10px 7px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px}.day.selected{background:#203d27;color:var(--green);border-color:var(--green)}
+.exercise{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.emoji{width:54px;height:54px;border-radius:15px;background:#203326;display:grid;place-items:center;font-size:27px;flex:none}.exinfo{flex:1}.exinfo b{display:block;font-size:14px}.exinfo small{color:var(--muted);font-size:12px}.check{accent-color:var(--green);width:21px;height:21px}
+.meal{padding:12px;background:var(--panel2);border-radius:14px;margin:9px 0}.meal b{display:block;margin-bottom:5px}.meal span{color:var(--muted);font-size:13px;line-height:1.6}
+.btn{border:0;background:var(--green);color:#071009;font-weight:900;padding:12px 16px;border-radius:13px;width:100%;margin-top:10px;font-size:14px}.btn.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;color:white;font-size:16px;margin:7px 0}
+.water{display:flex;gap:8px;flex-wrap:wrap}.glass{width:42px;height:48px;border:1px solid #41664a;border-radius:9px 9px 13px 13px;background:#17251a;color:var(--green);font-size:20px}.glass.filled{background:#285d35}
+.hidden{display:none!important}.foot{text-align:center;color:#66766b;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<header><div class="brand">SAYAF FITNESS</div><div class="hero">خطوة بخطوة نحو جسم أقوى</div><div class="sub">خطتك الرياضية والغذائية في مكان واحد</div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="home">الرئيسية</button><button class="tab" data-tab="workout">التمارين</button><button class="tab" data-tab="food">الوجبات</button><button class="tab" data-tab="progress">تقدمي</button>
+</nav>
+<section id="home">
+<div class="panel"><div class="section-title">أهلًا بك 👋</div><p class="muted">ابدأ بهدوء، وركز على الاستمرار والأداء الصحيح. جسمك يحتاج أكل كافي ونوم وراحة عشان ينمو ويقوى.</p><div class="stats"><div class="stat"><b id="doneCount">0</b><span>تمرين مكتمل اليوم</span></div><div class="stat"><b id="waterCount">0/8</b><span>أكواب ماء</span></div><div class="stat"><b id="sleepCount">—</b><span>ساعات النوم</span></div></div></div>
+<div class="panel"><div class="section-title">إنجاز تمارين اليوم</div><div class="progress"><i id="dailyBar"></i></div><div class="muted" id="dailyText">ابدأ أول تمرين لك اليوم</div><button class="btn" onclick="showTab('workout')">افتح جدول التمارين</button></div>
+<div class="panel"><div class="section-title">تذكير اليوم</div><div class="muted">لا تقارن نفسك بأحد. زِد التكرارات تدريجيًا، وإذا حسيت بألم غير طبيعي وقف وخذ راحة. خذ يومي الراحة بجدية.</div></div>
+</section>
+<section id="workout" class="hidden">
+<div class="panel"><div class="section-title">جدول الأسبوع</div><div class="dayrow" id="days"></div><div class="muted" id="dayDesc"></div><div id="exerciseList"></div><button class="btn secondary" onclick="resetDay()">إعادة تعيين إنجازات هذا اليوم</button></div>
+<div class="panel"><b>قبل التمرين</b><p class="muted">إحماء خفيف 5–10 دقائق، وراحة 60–120 ثانية بين الجولات. لا تتمرن حتى الإنهاك، واهتم بالحركة الصحيحة.</p></div>
+</section>
+<section id="food" class="hidden">
+<div class="panel"><div class="section-title">وجبات يوم متوازن</div><p class="muted">هذه أفكار مرنة وليست حمية أو كميات إلزامية. كُل بما يكفي لجوعك ونموك ونشاطك، ولا تتخطى الوجبات.</p>
+<div class="meal"><b>🍳 الفطور</b><span>بيض + خبز بر + حليب + موزة</span></div>
+<div class="meal"><b>🥣 سناك</b><span>زبادي + مكسرات + فاكهة</span></div>
+<div class="meal"><b>🍗 الغداء</b><span>دجاج أو لحم + رز + سلطة أو خضار + لبن</span></div>
+<div class="meal"><b>🍌 قبل التمرين</b><span>موز وحليب أو ساندويتش زبدة الفول السوداني</span></div>
+<div class="meal"><b>🥪 العشاء</b><span>ساندويتش تونة أو جبن + خضار</span></div>
+<div class="meal"><b>🥛 إذا جعت</b><span>شوفان بالحليب أو ساندويتش جبن</span></div></div>
+</section>
+<section id="progress" class="hidden">
+<div class="panel"><div class="section-title">متابعة تقدمك</div><label class="muted">ساعات نومك الليلة</label><input id="sleepInput" type="number" min="0" max="24" step=".5" placeholder="مثال: 8"><button class="btn" onclick="saveSleep()">حفظ النوم</button></div>
+<div class="panel"><div class="section-title">شرب الماء</div><p class="muted">اضغط على الكوب بعد كل كوب ماء تشربه</p><div class="water" id="waterButtons"></div><button class="btn secondary" onclick="resetWater()">تصفير أكواب اليوم</button></div>
+<div class="panel"><div class="section-title">سجل الوزن (اختياري)</div><p class="muted">لا تحتاج تراقب وزنك باستمرار. إذا سجلته، خله على فترات متباعدة وبمساعدة ولي أمرك عند الحاجة.</p><input id="weightInput" type="number" min="1" max="300" step=".1" placeholder="الوزن بالكيلو"><button class="btn" onclick="saveWeight()">حفظ القياس</button><div class="muted" id="weightLog"></div></div>
+<div class="panel"><div class="section-title">هدف الضغط</div><label class="muted">كم ضغطة صحيحة تقدر تسويها الآن؟</label><input id="pushInput" type="number" min="0" max="200" placeholder="عدد الضغطات"><button class="btn" onclick="savePush()">حفظ الرقم</button><div class="muted" id="pushLog"></div></div>
+</section>
+<div class="foot">SAYAF FITNESS · استمرارية بدون استعجال</div>
+</main>
+<script>
+const plan=[
+{name:"السبت",desc:"صدر وكتف وترايسبس",items:[["💪","ضغط عادي","3 جولات × 5–8 تكرارات"],["↗️","ضغط مائل على سطح ثابت","2 × 10"],["🏋️","ضغط كتف بايك","2 × 5"],["🤲","ضغط ضيق على الركب","2 × 8"]]},
+{name:"الأحد",desc:"أرجل وبطن",items:[["🦵","سكوات","3 × 12"],["🚶","اندفاع خلفي","2 × 8 لكل رجل"],["🌉","جسر الحوض","3 × 12"],["🧱","بلانك","2 × 20 ثانية"],["🔄","كرنش عكسي","2 × 10"]]},
+{name:"الاثنين",desc:"نشاط خفيف واستشفاء",items:[["🚶","مشي سريع","20 دقيقة"],["🐈","تمرين القطة والبقرة","2 × 10"],["🧘","تمدد الكتف والفخذ","20 ثانية لكل جهة"]]},
+{name:"الثلاثاء",desc:"ظهر وذراع",items:[["🪽","سوبرمان","2 × 12"],["❄️","ملاك الثلج العكسي","2 × 10"],["Y","رفع Y-T-W","2 × 8 لكل شكل"],["💪","ثني بايسبس بمقاومة اليد","2 × 10 لكل ذراع"],["🐦","بيرد دوغ","2 × 10 لكل جهة"]]},
+{name:"الأربعاء",desc:"لياقة وبطن",items:[["⭐","قفز جاك","2 × 30 ثانية"],["🪲","ديد بغ","2 × 10 لكل جهة"],["↔️","بلانك جانبي","2 × 15 ثانية لكل جهة"],["🏃","متسلق الجبل","2 × 20 ثانية"]]},
+{name:"الخميس",desc:"راحة واستشفاء",items:[["🌿","راحة","مشي خفيف اختياري"]]},
+{name:"الجمعة",desc:"راحة واستشفاء",items:[["😴","راحة","نوم كافٍ واستعادة النشاط"]]}
+];
+let selected=0, checks=JSON.parse(localStorage.getItem("checks")||"{}"), water=Number(localStorage.getItem("water")||0);
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function showTab(t){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));document.getElementById(t).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));if(t==="workout")renderPlan();if(t==="progress")renderProgress();updateHome()}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function renderPlan(){document.getElementById("days").innerHTML=plan.map((d,i)=>`<button class="day ${i===selected?"selected":""}" onclick="selected=${i};renderPlan()">${d.name}</button>`).join("");let d=plan[selected],key=todayKey()+"-"+selected;document.getElementById("dayDesc").textContent=d.desc;document.getElementById("exerciseList").innerHTML=d.items.map((x,i)=>`<div class="exercise"><div class="emoji">${x[0]}</div><div class="exinfo"><b>${x[1]}</b><small>${x[2]}</small></div><input class="check" type="checkbox" ${checks[key+"-"+i]?"checked":""} onchange="toggleCheck('${key}-${i}',this.checked)"></div>`).join("");updateHome()}
+function toggleCheck(k,v){checks[k]=v;localStorage.setItem("checks",JSON.stringify(checks));renderPlan()}
+function resetDay(){let key=todayKey()+"-"+selected;plan[selected].items.forEach((_,i)=>delete checks[key+"-"+i]);localStorage.setItem("checks",JSON.stringify(checks));renderPlan()}
+function updateHome(){let key=todayKey()+"-"+selected;let n=plan[selected].items.filter((_,i)=>checks[key+"-"+i]).length;document.getElementById("doneCount").textContent=n;document.getElementById("dailyBar").style.width=(n/plan[selected].items.length*100)+"%";document.getElementById("dailyText").textContent=n===plan[selected].items.length?"ممتاز! أنهيت كل عناصر اليوم 🎉":`أنجزت ${n} من ${plan[selected].items.length} لهذا اليوم`;document.getElementById("waterCount").textContent=water+"/8";document.getElementById("sleepCount").textContent=localStorage.getItem("sleep")||"—"}
+function renderWater(){document.getElementById("waterButtons").innerHTML=Array.from({length:8},(_,i)=>`<button class="glass ${i<water?"filled":""}" onclick="setWater(${i+1})">${i<water?"✓":"＋"}</button>`).join("")}
+function setWater(n){water=n;localStorage.setItem("water",water);renderWater();updateHome()}
+function resetWater(){setWater(0)}
+function saveSleep(){let v=document.getElementById("sleepInput").value;if(v!==""&&+v>=0&&+v<=24){localStorage.setItem("sleep",v);updateHome();alert("تم حفظ ساعات النوم")}}
+function saveWeight(){let v=document.getElementById("weightInput").value;if(v&&+v>0){let a=JSON.parse(localStorage.getItem("weights")||"[]");a.push({date:new Date().toLocaleDateString("ar-SA"),v});localStorage.setItem("weights",JSON.stringify(a));renderProgress();document.getElementById("weightInput").value=""}}
+function savePush(){let v=document.getElementById("pushInput").value;if(v!==""&&+v>=0){localStorage.setItem("pushups",v);renderProgress()}}
+function renderProgress(){renderWater();document.getElementById("sleepInput").value=localStorage.getItem("sleep")||"";let a=JSON.parse(localStorage.getItem("weights")||"[]");document.getElementById("weightLog").textContent=a.length?"آخر تسجيل: "+a[a.length-1].date+" — "+a[a.length-1].v+" كجم":"لا توجد قياسات محفوظة";document.getElementById("pushLog").textContent=localStorage.getItem("pushups")!==null?"آخر رقم ضغط سجلته: "+localStorage.getItem("pushups"):"لم تسجل عدد الضغطات بعد"}
+renderPlan();renderWater();updateHome();if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
